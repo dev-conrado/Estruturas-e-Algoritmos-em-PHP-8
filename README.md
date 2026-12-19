@@ -111,4 +111,5 @@ Atendendo agora: Backup pendente
  └── 📄 README.md       # Documentação do projeto
 
  🔮 Evoluções Futuras (Roadmap)[ ] Refatorar o código procedural para Programação Orientada a Objetos (POO) encapsulando as regras na classe GerenciadorChamados.[ ] Adicionar flag de otimização ($trocou) no Bubble Sort para atingir $O(n)$ no melhor caso.[ ] Implementar uma segunda versão de ordenação utilizando Quick Sort recursivo.[ ] Adicionar testes unitários com PHPUnit.
- 👨‍💻 Autor Desenvolvido como atividade prática de Estruturas de Dados e Algoritmos em PHP 8+.
+ 👨‍💻 Autor Conrado 
+ Desenvolvido como atividade prática de Estruturas de Dados e Algoritmos em PHP 8+.
