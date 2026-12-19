@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guia Definitivo: Estruturas e Algoritmos em PHP 8+ (Edição 7 Dias)</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+  :root {
+    --primary: #4f46e5;
+    --primary-light: #eef2ff;
+    --secondary: #0ea5e9;
+    --accent: #f59e0b;
+    --success: #10b981;
+    --danger: #ef4444;
+    --dark: #0f172a;
+    --text: #334155;
+    --muted: #64748b;
+    --bg: #f8fafc;
+    --paper: #ffffff;
+    --border: #e2e8f0;
+    --code-bg: #1e293b;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Lora', Georgia, serif;
+    background-color: #e2e8f0;
+    color: var(--text);
+    line-height: 1.75;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Barra Superior Interativa (Oculta na impressão) */
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(15, 23, 42, 0.95);
+    backdrop-filter: blur(8px);
+    color: white;
+    padding: 12px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+  }
+
+  .toolbar-title {
+    font-weight: 700;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .btn-print {
+    background: linear-gradient(135deg, #4f46e5, #0ea5e9);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn-print:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.4);
+  }
+
+  /* Container estilo Livro */
+  .book-container {
+    max-width: 880px;
+    margin: 30px auto;
+    background: var(--paper);
+    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.12);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  /* Capa do Livro */
+  .cover {
+    background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 55%, #312e81 100%);
+    color: white;
+    padding: 80px 60px;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 6px solid var(--accent);
+  }
+
+  .cover-badge {
+    display: inline-block;
+    background: rgba(245, 158, 11, 0.2);
+    color: #fbbf24;
+    border: 1px solid rgba(251, 191, 36, 0.4);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 50px;
+    margin-bottom: 24px;
+  }
+
+  .cover h1 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 2.8rem;
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 20px;
+    letter-spacing: -0.02em;
+  }
+
+  .cover h1 span {
+    color: #38bdf8;
+  }
+
+  .cover p.subtitle {
+    font-size: 1.2rem;
+    color: #cbd5e1;
+    max-width: 620px;
+    margin-bottom: 40px;
+  }
+
+  .cover-meta {
+    display: flex;
+    gap: 30px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.9rem;
+    color: #94a3b8;
+    border-top: 1px solid rgba(255,255,255,0.15);
+    padding-top: 24px;
+  }
+
+  /* Capítulos */
+  .chapter {
+    padding: 55px 60px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .chapter-header {
+    margin-bottom: 30px;
+  }
+
+  .day-tag {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 800;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--primary);
+    background: var(--primary-light);
+    padding: 5px 12px;
+    border-radius: 6px;
+    display: inline-block;
+    margin-bottom: 10px;
+  }
+
+  h2 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 1.9rem;
+    font-weight: 800;
+    color: var(--dark);
+    line-height: 1.25;
+  }
+
+  h3 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--dark);
+    margin: 28px 0 12px;
+  }
+
+  p {
+    margin-bottom: 16px;
+  }
+
+  /* Caixas Didáticas */
+  .analogy-box {
+    background: #fffbeb;
+    border-left: 5px solid var(--accent);
+    padding: 20px 24px;
+    border-radius: 0 10px 10px 0;
+    margin: 24px 0;
+  }
+
+  .analogy-title {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 700;
+    color: #b45309;
+    font-size: 0.95rem;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .tip-box {
+    background: #f0fdf4;
+    border-left: 5px solid var(--success);
+    padding: 18px 24px;
+    border-radius: 0 10px 10px 0;
+    margin: 24px 0;
+  }
+
+  .tip-title {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 700;
+    color: #047857;
+    font-size: 0.95rem;
+    margin-bottom: 6px;
+  }
+
+  /* Ilustrações SVG */
+  .illustration-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    margin: 26px 0;
+    text-align: center;
+  }
+
+  .illustration-caption {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-top: 12px;
+    font-weight: 500;
+  }
+
+  /* Blocos de Código Copiáveis */
+  .code-wrapper {
+    background: var(--code-bg);
+    border-radius: 10px;
+    margin: 22px 0;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.15);
+    border: 1px solid #334155;
+  }
+
+  .code-header {
+    background: #0f172a;
+    padding: 10px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #334155;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+
+  .code-lang {
+    color: #94a3b8;
+    font-size: 0.8rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .dots {
+    display: flex;
+    gap: 6px;
+  }
+
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+  }
+  .dot.r { background: #ef4444; }
+  .dot.y { background: #f59e0b; }
+  .dot.g { background: #10b981; }
+
+  .copy-btn {
+    background: rgba(255, 255, 255, 0.1);
+    color: #e2e8f0;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .copy-btn:hover {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+  }
+
+  .copy-btn.copied {
+    background: var(--success);
+    color: white;
+    border-color: var(--success);
+  }
+
+  pre {
+    padding: 20px;
+    overflow-x: auto;
+    font-family: 'Fira Code', monospace;
+    font-size: 0.88rem;
+    line-height: 1.6;
+    color: #f8fafc;
+  }
+
+  code.inline {
+    font-family: 'Fira Code', monospace;
+    background: #f1f5f9;
+    color: #db2777;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.88em;
+  }
+
+  /* Tabelas */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 24px 0;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.92rem;
+  }
+
+  th {
+    background: var(--dark);
+    color: white;
+    text-align: left;
+    padding: 12px 16px;
+    font-weight: 700;
+  }
+
+  td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  tr:nth-child(even) {
+    background: #f8fafc;
+  }
+
+  /* Caderno de Exercícios */
+  .exercise-card {
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 26px;
+    margin: 28px 0;
+    background: #ffffff;
+  }
+
+  .badge-level {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 50px;
+    display: inline-block;
+    margin-bottom: 10px;
+  }
+
+  .lvl-easy { background: #dcfce7; color: #166534; }
+  .lvl-med  { background: #fef3c7; color: #92400e; }
+  .lvl-hard { background: #fee2e2; color: #991b1b; }
+
+  details.solution {
+    margin-top: 16px;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 16px;
+  }
+
+  details.solution summary {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 700;
+    color: var(--primary);
+    cursor: pointer;
+    user-select: none;
+  }
+
+  /* Regras Especiais de Impressão (Ctrl + P -> PDF Perfeito) */
+  @media print {
+    body {
+      background: white;
+      font-size: 11pt;
+    }
+    .toolbar, .copy-btn {
+      display: none !important;
+    }
+    .book-container {
+      box-shadow: none;
+      margin: 0;
+      max-width: 100%;
+      border-radius: 0;
+    }
+    .cover {
+      page-break-after: always;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .chapter {
+      padding: 30px 20px;
+      page-break-before: always;
+    }
+    .code-wrapper, .analogy-box, .tip-box, .illustration-card, .exercise-card {
+      page-break-inside: avoid;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    details.solution {
+      display: block;
+    }
+    details.solution[open] summary {
+      margin-bottom: 10px;
+    }
+    pre {
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      font-size: 8.5pt;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <!-- Barra de Ferramentas Interativa -->
+  <div class="toolbar">
+    <div class="toolbar-title">
+      <span>📘 Guia Prático PHP 8+ • Estruturas e Algoritmos</span>
+    </div>
+    <button class="btn-print" onclick="window.print()">
+      🖨️ Salvar como PDF (Ctrl + P)
+    </button>
+  </div>
+
+  <div class="book-container">
+    
+    <!-- CAPA DO LIVRO -->
+    <header class="cover">
+      <div class="cover-badge">Apostila Completa • Edição Didática</div>
+      <h1>Estruturas e Algoritmos em <span>PHP 8+</span></h1>
+      <p class="subtitle">
+        Um guia passo a passo de 7 dias para dominar arrays multidimensionais, tipagem estrita, filas, pilhas, ordenação manual e complexidade Big-O — do zero à programação orientada a objetos.
+      </p>
+      <div class="cover-meta">
+        <div>📅 <strong>Jornada:</strong> 7 Dias Guiados</div>
+        <div>🎯 <strong>Foco:</strong> Lógica & Entrevistas Júnior</div>
+        <div>💻 <strong>Prática:</strong> 5 Exercícios Graduais</div>
+      </div>
+    </header>
+
+    <!-- PREFÁCIO / MAPA -->
+    <section class="chapter">
+      <div class="chapter-header">
+        <span class="day-tag">Boas-Vindas</span>
+        <h2>Como aproveitar esta jornada de 7 dias</h2>
+      </div>
+      <p>
+        Se você perdeu a aula ou sente que estruturas de dados parecem um bicho de sete cabeças, respire fundo. Ao longo dos próximos 7 capítulos, vamos construir juntos um <strong>Sistema de Atendimento e Priorização de Chamados</strong>, exatamente como cobrado em testes técnicos de nível júnior.
+      </p>
+      <div class="analogy-box">
+        <div class="analogy-title">💡 Regra de Ouro do Aprendizado</div>
+        Não apenas leia o código! Clique no botão <strong>"Copiar Código"</strong> em cada capítulo, cole no seu editor (VS Code) e execute no terminal com <code class="inline">php arquivo.php</code>. Errar e ver o terminal responder é o que fixa o conhecimento.
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Dia</th>
+            <th>Tema Central</th>
+            <th>Habilidade Desbloqueada</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Dia 1</strong></td><td>Tipagem Estrita & Arrays</td><td>Modelar dados reais sem bugs silenciosos</td></tr>
+          <tr><td><strong>Dia 2</strong></td><td>Match & Controle de Fluxo</td><td>Tomar decisões modernas e filtrar listas</td></tr>
+          <tr><td><strong>Dia 3</strong></td><td>Filas (FIFO)</td><td>Processar tarefas por ordem de chegada</td></tr>
+          <tr><td><strong>Dia 4</strong></td><td>Pilhas (LIFO)</td><td>Criar históricos e a função "Desfazer (Ctrl+Z)"</td></tr>
+          <tr><td><strong>Dia 5</strong></td><td>Bubble Sort Manual</td><td>Ordenar dados sem depender de funções prontas</td></tr>
+          <tr><td><strong>Dia 6</strong></td><td>Notação Big-O</td><td>Justificar escolhas técnicas em entrevistas</td></tr>
+          <tr><td><strong>Dia 7</strong></td><td>Desafio Final (POO)</td><td>Organizar tudo em uma Classe profissional</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- DIA 1 -->
+    <section class="chapter">
+      <div class="chapter-header">
+        <span class="day-tag">Dia 1 • Fundamentos Sólidos</span>
+        <h2>Tipagem Estrita e Arrays Multidimensionais</h2>
+      </div>
+
+      <p>
+        Por muitos anos, o PHP foi famoso por tentar "adivinhar" o que o programador queria. Se você somasse o número <code class="inline">10</code> com o texto <code class="inline">"5 chamados"</code>, ele aceitava sem reclamar. No PHP 8 moderno, evitamos esse caos colocando <code class="inline">declare(strict_types=1);</code> logo na primeira linha do arquivo.
+      </p>
+
+      <div class="analogy-box">
+        <div class="analogy-title">🗄️ Analogia: O Armário de Fichas</div>
+        Imagine um <strong>Array Multidimensional</strong> como um arquivo de gavetas. A lista <code class="inline">$chamados</code> é o armário inteiro. Cada gaveta numerada (<code class="inline">0, 1, 2...</code>) guarda uma pasta com etiquetas nomeadas (<code class="inline">'id'</code>, <code class="inline">'titulo'</code>, <code class="inline">'status'</code>, <code class="inline">'prioridade'</code>).
+      </div>
+
+      <!-- Ilustração SVG Dia 1 -->
+      <div class="illustration-card">
+        <svg width="100%" height="150" viewBox="0 0 600 150" xmlns="http://www.w3.org/2000/svg">
+          <rect x="20" y="15" width="560" height="120" rx="10" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/>
+          <text x="40" y="40" font-family="Plus Jakarta Sans, sans-serif" font-weight="bold" font-size="14" fill="#312e81">$chamados (Array Pai)</text>
+          
+          <rect x="40" y="55" width="250" height="65" rx="6" fill="#ffffff" stroke="#6366f1" stroke-width="1.5"/>
+          <text x="52" y="75" font-family="Fira Code, monospace" font-size="11" fill="#4f46e5">[0] => Gaveta 0</text>
+          <text x="52" y="95" font-family="Fira Code, monospace" font-size="11" fill="#334155">'id' => 101 | 'status' => 1</text>
+          <text x="52" y="110" font-family="Fira Code, monospace" font-size="11" fill="#334155">'titulo' => 'Erro no login'</text>
+
+          <rect x="310" y="55" width="250" height="65" rx="6" fill="#ffffff" stroke="#6366f1" stroke-width="1.5"/>
+          <text x="322" y="75" font-family="Fira Code, monospace" font-size="11" fill="#4f46e5">[1] => Gaveta 1</text>
+          <text x="322" y="95" font-family="Fira Code, monospace" font-size="11" fill="#334155">'id' => 102 | 'status' => 3</text>
+          <text x="322" y="110" font-family="Fira Code, monospace" font-size="11" fill="#334155">'titulo' => 'Ajuste de cor'</text>
+        </svg>
+        <div class="illustration-caption">Figura 1.1: Estrutura de um Array Indexado por fora e Associativo por dentro.</div>
+      </div>
+
+      <div class="code-wrapper">
+        <div class="code-header">
+          <div class="code-lang"><div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div> dia1_arrays.php</div>
+          <button class="copy-btn" onclick="copyCode(this)">📋 Copiar Código</button>
+        </div>
+        <pre><code>&lt;?php
+declare(strict_types=1);
+
+$chamados = [
+    ['id' => 101, 'titulo' => 'Erro no login',     'status' => 1, 'prioridade' => 4],
+    ['id' => 102, 'titulo' => 'Ajuste de cor',     'status' => 3, 'prioridade' => 1],
+    ['id' => 103, 'titulo' => 'Queda do servidor', 'status' => 1, 'prioridade' => 5],
+];
+
+echo "Total de chamados: " . count($chamados) . "\n";
+echo "Título do primeiro chamado: " . $chamados[0]['titulo'] . "\n";</code></pre>
+      </div>
+    </section>
+
+    <!-- DIA 2 -->
+    <section class="chapter">
+      <div class="chapter-header">
+        <span class="day-tag">Dia 2 • Decisão e Fluxo</span>
+        <h2>Expressão match() e Controle com foreach</h2>
+      </div>
+
+      <p>
+        Antigamente usávamos <code class="inline">switch</code>, mas esquecer um <code class="inline">break;</code> causava bugs terríveis e ele comparava valores de forma frouxa (<code class="inline">==</code>). No PHP 8, ganhamos o <code class="inline">match()</code>: elegante, enxuto e com comparação estrita (<code class="inline">===</code>).
+      </p>
+
+      <p>
+        Além disso, ao percorrer listas com <code class="inline">foreach</code>, temos dois botões de controle remoto:
+      </p>
+      <ul style="margin-left: 24px; margin-bottom: 16px;">
+        <li><code class="inline">continue;</code> — "Pule este item e vá imediatamente para o próximo da lista."</li>
+        <li><code class="inline">break;</code> — "Pare tudo! Saia do laço de repetição agora mesmo."</li>
+      </ul>
+
+      <div class="code-wrapper">
+        <div class="code-header">
+          <div class="code-lang"><div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div> dia2_fluxo.php</div>
+          <button class="copy-btn" onclick="copyCode(this)">📋 Copiar Código</button>
+        </div>
+        <pre><code>&lt;?php
+declare(strict_types=1);
+
+function descreverStatus(int $status): string {
+    return match ($status) {
+        1 => 'Aberto',
+        2 => 'Em Atendimento',
+        3 => 'Cancelado',
+        default => 'Desconhecido',
+    };
+}
+
+$chamados = [
+    ['id' => 101, 'titulo' => 'Erro no login',     'status' => 1, 'prioridade' => 4],
+    ['id' => 102, 'titulo' => 'Ajuste de cor',     'status' => 3, 'prioridade' => 1],
+    ['id' => 103, 'titulo' => 'Queda do servidor', 'status' => 1, 'prioridade' => 5],
+];
+
+foreach ($chamados as $item) {
+    // Ignora chamados cancelados (status 3)
+    if ($item['status'] === 3) {
+        continue;
+    }
+
+    echo "#{$item['id']} - {$item['titulo']} [" . descreverStatus($item['status']) . "]\n";
+}</code></pre>
+      </div>
+    </section>
+
+    <!-- DIA 3 -->
+    <section class="chapter">
+      <div class="chapter-header">
+        <span class="day-tag">Dia 3 • Estruturas Lineares I</span>
+        <h2>Filas (FIFO — First-In, First-Out)</h2>
+      </div>
+
+      <p>
+        <strong>FIFO</strong> significa <em>"Primeiro a entrar, primeiro a sair"</em>. É exatamente a fila da padaria ou do banco: quem chegou primeiro tem o direito de ser atendido primeiro.
+      </p>
+
+      <!-- Ilustração SVG Fila -->
+      <div class="illustration-card">
+        <svg width="100%" height="120" viewBox="0 0 600 120" xmlns="http://www.w3.org/2000/svg">
+          <text x="25" y="65" font-family="Plus Jakarta Sans, sans-serif" font-weight="bold" font-size="13" fill="#047857">SAI (array_shift)</text>
+          <path d="M160 60 L135 60" stroke="#10b981" stroke-width="3" marker-end="url(#arrow)"/>
+          
+          <rect x="170" y="35" width="80" height="50" rx="8" fill="#10b981"/>
+          <text x="210" y="65" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="bold" fill="white" font-size="13">#101 (1º)</text>
+
+          <rect x="260" y="35" width="80" height="50" rx="8" fill="#3b82f6"/>
+          <text x="300" y="65" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="bold" fill="white" font-size="13">#103 (2º)</text>
+
+          <rect x="350" y="35" width="80" height="50" rx="8" fill="#6366f1"/>
+          <text x="390" y="65" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="bold" fill="white" font-size="13">#105 (3º)</text>
+
+          <text x="455" y="65" font-family="Plus Jakarta Sans, sans-serif" font-weight="bold" font-size="13" fill="#4f46e5">ENTRA (array_push)</text>
+        </svg>
+        <div class="illustration-caption">Figura 3.1: Em uma Fila (FIFO), inserimos no final e removemos do início.</div>
+      </div>
+
+      <div class="code-wrapper">
+        <div class="code-header">
+          <div class="code-lang"><div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div> dia3_fila.php</div>
+          <button class="copy-btn" onclick="copyCode(this)">📋 Copiar Código</button>
+        </div>
+        <pre><code>&lt;?php
+declare(strict_types=1);
+
+$fila = [];
+
+// 1. Chegada de clientes na fila (sempre no final)
+array_push($fila, "Chamado #101 - Login");
+array_push($fila, "Chamado #103 - Servidor");
+array_push($fila, "Chamado #105 - Backup");
+
+// 2. Atendimento respeitando a ordem de chegada
+while (count($fila) > 0) {
+    $atendido = array_shift($fila); // Remove e retorna o PRIMEIRO elemento
+    echo "Atendendo agora: {$atendido}\n";
+}</code></pre>
+      </div>
+    </section>
+
+    <!-- DIA 4 -->
+    <section class="chapter">
+      <div class="chapter-header">
+        <span class="day-tag">Dia 4 • Estruturas Lineares II</span>
+        <h2>Pilhas (LIFO — Last-In, First-Out)</h2>
+      </div>
+
+      <p>
+        <strong>LIFO</strong> significa <em>"Último a entrar, primeiro a sair"</em>. Pense em uma pilha de pratos limpos: você sempre coloca um prato novo no topo e, quando precisa pegar um, retira justamente o que está no topo.
+      </p>
+
+      <div class="analogy-box">
+        <div class="analogy-title">⏪ Onde isso existe no mundo real?</div>
+        No botão <strong>Voltar</strong> do seu navegador e no famoso <strong>Ctrl + Z (Desfazer)</strong> de qualquer editor de texto! A última ação feita é a primeira a ser desfeita.
+      </div>
+
+      <div class="code-wrapper">
+        <div class="code-header">
+          <div class="code-lang"><div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div> dia4_pilha.php</div>
+          <button class="copy-btn" onclick="copyCode(this)">📋 Copiar Código</button>
+        </div>
+        <pre><code>&lt;?php
+declare(strict_types=1);
+
+$historico = [];
+
+// Empilhando ações concluídas (coloca no topo)
+array_push($historico, "Concluído #101");
+array_push($historico, "Concluído #103");
+array_push($historico, "Concluído #105"); // Este está no TOPO
+
+// Opa! O técnico errou o último chamado e apertou "Desfazer"
+$desfeito = array_pop($historico); // Remove do TOPO
+
+echo "Ação desfeita: {$desfeito}\n";
+echo "Novo topo da pilha: " . end($historico) . "\n";</code></pre>
+      </div>
+    </section>
+
+    <!-- DIA 5 -->
+    <section class="chapter">
+      <div class="chapter-header">
+        <span class="day-tag">Dia 5 • Algoritmos Clássicos</span>
+        <h2>Ordenação Manual com Bubble Sort</h2>
+      </div>
+
+      <p>
+        Em entrevistas técnicas, o recrutador proíbe o uso de <code class="inline">sort()</code> porque quer enxergar se você domina <strong>laços aninhados</strong> e a lógica da <strong>troca de variáveis (swap)</strong>.
+      </p>
+
+      <p>
+        O <strong>Bubble Sort</strong> (Ordenação por Bolha) compara elementos vizinhos aos pares. Se estiverem fora de ordem, eles trocam de lugar usando uma variável auxiliar chamada <code class="inline">$temp</code> — assim como você precisa de um terceiro copo vazio para trocar o conteúdo de dois copos cheios!
+      </p>
+
+      <div class="code-wrapper">
+        <div class="code-header">
+          <div class="code-lang"><div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div> dia5_bubblesort.php</div>
+          <button class="copy-btn" onclick="copyCode(this)">📋 Copiar Código</button>
+        </div>
+        <pre><code>&lt;?php
+declare(strict_types=1);
+
+function ordenarPorPrioridade(array $lista): array {
+    $n = count($lista);
+
+    for ($i = 0; $i < $n - 1; $i++) {
+        for ($j = 0; $j < $n - $i - 1; $j++) {
+            // Se o atual tiver prioridade MENOR que o próximo, troca!
+            if ($lista[$j]['prioridade'] < $lista[$j + 1]['prioridade']) {
+                $temp = $lista[$j];
+                $lista[$j] = $lista[$j + 1];
+                $lista[$j + 1] = $temp;
+            }
+        }
+    }
+
+    return $lista;
+}
+
+$chamados = [
+    ['titulo' => 'Ajuste de cor',     'prioridade' => 1],
+    ['titulo' => 'Queda do servidor', 'prioridade' => 5],
+    ['titulo' => 'Erro no login',     'prioridade' => 4],
+];
+
+$ranking = ordenarPorPrioridade($chamados);
+foreach ($ranking as $c) {
+    echo "[P{$c['prioridade']}] {$c['titulo']}\n";
+}</code></pre>
+      </div>
+    </section>
+
+    <!-- DIA 6 -->
+    <section class="chapter">
+      <div class="chapter-header">
+        <span class="day-tag">Dia 6 • Performance e Entrevistas</span>
+        <h2>Entendendo a Notação Big-O sem Matemática Chata</h2>
+      </div>
+
+      <p>
+        A <strong>Notação Big-O</strong> não mede segundos no relógio (pois um computador novo é mais rápido que um antigo). Ela mede <strong>como o número de passos cresce quando a lista aumenta</strong>.
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Algoritmo</th>
+            <th>Complexidade (Pior Caso)</th>
+            <th>Memória Extra</th>
+            <th>Quando usar na vida real</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Bubble Sort</strong></td>
+            <td><code class="inline">O(n²)</code> (Quadrática)</td>
+            <td><code class="inline">O(1)</code></td>
+            <td>Apenas para estudo, listas minúsculas ou validar lógica em entrevistas.</td>
+          </tr>
+          <tr>
+            <td><strong>Merge Sort</strong></td>
+            <td><code class="inline">O(n log n)</code></td>
+            <td><code class="inline">O(n)</code></td>
+            <td>Quando precisamos de estabilidade e tempo previsível em grandes volumes.</td>
+          </tr>
+          <tr>
+            <td><strong>Quick Sort</strong></td>
+            <td><code class="inline">O(n log n)</code> (médio)</td>
+            <td><code class="inline">O(log n)</code></td>
+            <td>Padrão da indústria (base das funções internas das linguagens).</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="tip-box">
+        <div class="tip-title">🎤 Resposta Campeã para Entrevista</div>
+        "Implementei o Bubble Sort para demonstrar domínio de índices e troca manual com complexidade de espaço O(1). Porém, em produção com milhares de chamados, eu substituiria por uma abordagem O(n log n) como Merge Sort ou a função nativa usort() do PHP, evitando o gargalo quadrático O(n²)."
+      </div>
+    </section>
+
+    <!-- DIA 7 -->
+    <section class="chapter">
+      <div class="chapter-header">
+        <span class="day-tag">Dia 7 • Projeto Profissional (POO)</span>
+        <h2>Encapsulando Tudo em Orientação a Objetos</h2>
+      </div>
+
+      <p>
+        Chegou o grande dia! Vamos cumprir o <strong>Desafio Extra</strong> do guia: transformar aquelas variáveis soltas em uma classe elegante chamada <code class="inline">GerenciadorChamados</code>, protegendo os dados com <code class="inline">private array</code>.
+      </p>
+
+      <div class="code-wrapper">
+        <div class="code-header">
+          <div class="code-lang"><div class="dots"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span></div> dia7_gerenciador_poo.php</div>
+          <button class="copy-btn" onclick="copyCode(this)">📋 Copiar Código</button>
+        </div>
+        <pre><code>&lt;?php
+declare(strict_types=1);
+
+class GerenciadorChamados {
+    private array $chamados = [];
+    private array $filaAtendimento = [];
+    private array $historicoConcluidos = [];
+
+    public function adicionarChamado(int $id, string $titulo, int $status, int $prioridade): void {
+        $this->chamados[] = [
+            'id' => $id,
+            'titulo' => $titulo,
+            'status' => $status,
+            'prioridade' => $prioridade,
+        ];
+    }
+
+    public function descreverStatus(int $status): string {
+        return match ($status) {
+            1 => 'Aberto',
+            2 => 'Em Atendimento',
+            3 => 'Cancelado',
+            default => 'Desconhecido',
+        };
+    }
+
+    public function prepararFila(): void {
+        foreach ($this->chamados as $item) {
+            if ($item['status'] === 3) continue;
+            if ($item['status'] === 1) {
+                array_push($this->filaAtendimento, $item);
+            }
+        }
+    }
+
+    public function atenderProximo(): ?array {
+        $atual = array_shift($this->filaAtendimento);
+        if ($atual !== null) {
+            array_push($this->historicoConcluidos, $atual);
+        }
+        return $atual;
+    }
+
+    public function desfazerUltimoAtendimento(): ?array {
+        return array_pop($this->historicoConcluidos);
+    }
+
+    public function obterRankingPrioridade(): array {
+        $lista = $this->chamados;
+        $n = count($lista);
+
+        for ($i = 0; $i < $n - 1; $i++) {
+            for ($j = 0; $j < $n - $i - 1; $j++) {
+                if ($lista[$j]['prioridade'] < $lista[$j + 1]['prioridade']) {
+                    $temp = $lista[$j];
+                    $lista[$j] = $lista[$j + 1];
+                    $lista[$j + 1] = $temp;
+                }
+            }
+        }
+        return $lista;
+    }
+}
+
+// Testando a Classe
+$sistema = new GerenciadorChamados();
+$sistema->adicionarChamado(101, 'Erro no login', 1, 4);
+$sistema->adicionarChamado(102, 'Ajuste de cor', 3, 1);
+$sistema->adicionarChamado(103, 'Queda do servidor', 1, 5);
+
+$sistema->prepararFila();
+$atendido = $sistema->atenderProximo();
+echo "Atendido via POO: {$atendido['titulo']}\n";</code></pre>
+      </div>
+    </section>
+
+    <!-- CADERNO DE EXERCÍCIOS GRADUAIS -->
+    <section class="chapter">
+      <div class="chapter-header">
+        <span class="day-tag">Caderno de Prática</span>
+        <h2>5 Exercícios Graduais (Do Fácil ao Difícil)</h2>
+      </div>
+      <p>
+        Tente resolver cada desafio antes de abrir o gabarito. Ao gerar o PDF, os gabaritos ficarão disponíveis logo abaixo de cada questão para consulta.
+      </p>
+
+      <!-- EXERCÍCIO 1 (FÁCIL) -->
+      <div class="exercise-card">
+        <span class="badge-level lvl-easy">Exercício 1 • Nível Fácil</span>
+        <h3>Etiquetador de Prioridades com match()</h3>
+        <p>
+          Crie uma função tipada <code class="inline">etiquetarPrioridade(int $nivel): string</code> usando <code class="inline">match()</code> que retorne: <code class="inline">'Baixa'</code> para 1, <code class="inline">'Normal'</code> para 2 ou 3, <code class="inline">'Alta'</code> para 4, <code class="inline">'Crítica'</code> para 5 e <code class="inline">'Inválida'</code> para qualquer outro número.
+        </p>
+        <details class="solution">
+          <summary>👁️ Ver Gabarito Comentado</summary>
+          <div class="code-wrapper">
+            <div class="code-header">
+              <div class="code-lang">solucao_ex1.php</div>
+              <button class="copy-btn" onclick="copyCode(this)">📋 Copiar Código</button>
+            </div>
+            <pre><code>&lt;?php
+declare(strict_types=1);
+
+function etiquetarPrioridade(int $nivel): string {
+    return match ($nivel) {
+        1 => 'Baixa',
+        2, 3 => 'Normal', // O match permite agrupar valores com vírgula!
+        4 => 'Alta',
+        5 => 'Crítica',
+        default => 'Inválida',
+    };
+}
+
+echo etiquetarPrioridade(3) . "\n"; // Normal
+echo etiquetarPrioridade(5) . "\n"; // Crítica</code></pre>
+          </div>
+        </details>
+      </div>
+
+      <!-- EXERCÍCIO 2 (FÁCIL) -->
+      <div class="exercise-card">
+        <span class="badge-level lvl-easy">Exercício 2 • Nível Fácil</span>
+        <h3>Contador de Chamados Abertos</h3>
+        <p>
+          Dado um array multidimensional de chamados, escreva um laço <code class="inline">foreach</code> que conte quantos chamados estão com <code class="inline">status === 1</code> (Aberto) e exiba o total no final. Ignore os demais status usando <code class="inline">continue</code>.
+        </p>
+        <details class="solution">
+          <summary>👁️ Ver Gabarito Comentado</summary>
+          <div class="code-wrapper">
+            <div class="code-header">
+              <div class="code-lang">solucao_ex2.php</div>
+              <button class="copy-btn" onclick="copyCode(this)">📋 Copiar Código</button>
+            </div>
+            <pre><code>&lt;?php
+declare(strict_types=1);
+
+$chamados = [
+    ['id' => 1, 'status' => 1],
+    ['id' => 2, 'status' => 3],
+    ['id' => 3, 'status' => 1],
+    ['id' => 4, 'status' => 2],
+];
+
+$totalAbertos = 0;
+foreach ($chamados as $c) {
+    if ($c['status'] !== 1) {
+        continue;
+    }
+    $totalAbertos++;
+}
+
+echo "Total de chamados abertos: {$totalAbertos}\n"; // 2</code></pre>
+          </div>
+        </details>
+      </div>
+
+      <!-- EXERCÍCIO 3 (MÉDIO) -->
+      <div class="exercise-card">
+        <span class="badge-level lvl-med">Exercício 3 • Nível Médio</span>
+        <h3>Validador de Parênteses com Pilha (LIFO)</h3>
+        <p>
+          Um clássico de entrevistas! Use uma pilha (<code class="inline">array_push</code> e <code class="inline">array_pop</code>) para verificar se uma expressão matemática como <code class="inline">"(10 + (2 * 5))"</code> está com os parênteses balanceados (retorne <code class="inline">true</code> ou <code class="inline">false</code>).
+        </p>
+        <details class="solution">
+          <summary>👁️ Ver Gabarito Comentado</summary>
+          <div class="code-wrapper">
+            <div class="code-header">
+              <div class="code-lang">solucao_ex3.php</div>
+              <button class="copy-btn" onclick="copyCode(this)">📋 Copiar Código</button>
+            </div>
+            <pre><code>&lt;?php
+declare(strict_types=1);
+
+function parentesesBalanceados(string $expressao): bool {
+    $pilha = [];
+    $tamanho = strlen($expressao);
+
+    for ($i = 0; $i < $tamanho; $i++) {
+        $caractere = $expressao[$i];
+
+        if ($caractere === '(') {
+            array_push($pilha, '(');
+        } elseif ($caractere === ')') {
+            if (count($pilha) === 0) {
+                return false; // Fechou sem ter aberto
+            }
+            array_pop($pilha);
+        }
+    }
+
+    return count($pilha) === 0;
+}
+
+var_dump(parentesesBalanceados("(10 + (2 * 5))")); // bool(true)
+var_dump(parentesesBalanceados("((10 + 2)"));      // bool(false)</code></pre>
+          </div>
+        </details>
+      </div>
+
+      <!-- EXERCÍCIO 4 (MÉDIO) -->
+      <div class="exercise-card">
+        <span class="badge-level lvl-med">Exercício 4 • Nível Médio</span>
+        <h3>Fila com Prioridade Vip (Duas Filas FIFO)</h3>
+        <p>
+          Crie duas filas: <code class="inline">$filaCritica</code> (para prioridade 5) e <code class="inline">$filaNormal</code> (para prioridades 1 a 4). Processe e exiba primeiro todos os itens da fila crítica usando <code class="inline">array_shift()</code> e, somente quando ela esvaziar, processe a fila normal.
+        </p>
+        <details class="solution">
+          <summary>👁️ Ver Gabarito Comentado</summary>
+          <div class="code-wrapper">
+            <div class="code-header">
+              <div class="code-lang">solucao_ex4.php</div>
+              <button class="copy-btn" onclick="copyCode(this)">📋 Copiar Código</button>
+            </div>
+            <pre><code>&lt;?php
+declare(strict_types=1);
+
+$chamados = [
+    ['titulo' => 'Trocar mouse', 'prioridade' => 1],
+    ['titulo' => 'Banco offline', 'prioridade' => 5],
+    ['titulo' => 'Criar e-mail', 'prioridade' => 2],
+    ['titulo' => 'API fora do ar', 'prioridade' => 5],
+];
+
+$filaCritica = [];
+$filaNormal = [];
+
+foreach ($chamados as $c) {
+    if ($c['prioridade'] === 5) {
+        array_push($filaCritica, $c['titulo']);
+    } else {
+        array_push($filaNormal, $c['titulo']);
+    }
+}
+
+while (count($filaCritica) > 0) {
+    echo "[URGENTE] " . array_shift($filaCritica) . "\n";
+}
+while (count($filaNormal) > 0) {
+    echo "[NORMAL]  " . array_shift($filaNormal) . "\n";
+}</code></pre>
+          </div>
+        </details>
+      </div>
+
+      <!-- EXERCÍCIO 5 (DIFÍCIL) -->
+      <div class="exercise-card">
+        <span class="badge-level lvl-hard">Exercício 5 • Nível Difícil (Boss Final)</span>
+        <h3>Bubble Sort Otimizado com Critério de Desempate</h3>
+        <p>
+          Implemente uma função de ordenação manual que ordene os chamados da <strong>maior para a menor prioridade</strong>. Porém, <strong>se dois chamados tiverem a mesma prioridade</strong>, o desempate deve colocar primeiro o chamado com o <strong>menor ID</strong> (o mais antigo). Bônus: adicione uma variável <code class="inline">$trocou</code> para interromper o algoritmo cedo caso a lista já esteja ordenada!
+        </p>
+        <details class="solution">
+          <summary>👁️ Ver Gabarito Comentado</summary>
+          <div class="code-wrapper">
+            <div class="code-header">
+              <div class="code-lang">solucao_ex5.php</div>
+              <button class="copy-btn" onclick="copyCode(this)">📋 Copiar Código</button>
+            </div>
+            <pre><code>&lt;?php
+declare(strict_types=1);
+
+function ordenarComDesempate(array $lista): array {
+    $n = count($lista);
+
+    for ($i = 0; $i < $n - 1; $i++) {
+        $trocou = false;
+
+        for ($j = 0; $j < $n - $i - 1; $j++) {
+            $atual = $lista[$j];
+            $proximo = $lista[$j + 1];
+
+            $prioridadeMenor = $atual['prioridade'] < $proximo['prioridade'];
+            $empateComIdMaior = ($atual['prioridade'] === $proximo['prioridade']) 
+                                && ($atual['id'] > $proximo['id']);
+
+            if ($prioridadeMenor || $empateComIdMaior) {
+                $lista[$j] = $proximo;
+                $lista[$j + 1] = $atual;
+                $trocou = true;
+            }
+        }
+
+        // Se não houve nenhuma troca nesta passada, já está 100% ordenado!
+        if (!$trocou) {
+            break;
+        }
+    }
+
+    return $lista;
+}
+
+$chamados = [
+    ['id' => 105, 'titulo' => 'Backup',   'prioridade' => 4],
+    ['id' => 101, 'titulo' => 'Login',    'prioridade' => 4],
+    ['id' => 103, 'titulo' => 'Servidor', 'prioridade' => 5],
+];
+
+foreach (ordenarComDesempate($chamados) as $c) {
+    echo "[P{$c['prioridade']}] #{$c['id']} - {$c['titulo']}\n";
+}</code></pre>
+          </div>
+        </details>
+      </div>
+
+    </section>
+
+  </div>
+
+  <script>
+    function copyCode(button) {
+      const pre = button.closest('.code-wrapper').querySelector('pre');
+      const text = pre.innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const originalText = button.innerHTML;
+        button.innerHTML = '✅ Copiado!';
+        button.classList.add('copied');
+        setTimeout(() => {
+          button.innerHTML = originalText;
+          button.classList.remove('copied');
+        }, 2000);
+      });
+    }
+  </script>
+
+</body>
+</html>
